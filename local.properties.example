@@ -1,0 +1,4 @@
+# Add these lines to local.properties (git-ignored). Do not commit real values.
+cloudinary.cloudName=
+cloudinary.apiKey=
+cloudinary.apiSecret=
