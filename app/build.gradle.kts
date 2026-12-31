@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
     id("com.google.gms.google-services")
     id("kotlin-parcelize")
 }
+
+// Cloudinary credentials are read from local.properties, which is not committed.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+fun localProperty(name: String) = "\"" + localProperties.getProperty(name, "") + "\""
 
 android {
     namespace = "com.xyz.healthease"
@@ -15,6 +24,10 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "CLOUDINARY_CLOUD_NAME", localProperty("cloudinary.cloudName"))
+        buildConfigField("String", "CLOUDINARY_API_KEY", localProperty("cloudinary.apiKey"))
+        buildConfigField("String", "CLOUDINARY_API_SECRET", localProperty("cloudinary.apiSecret"))
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -39,6 +52,7 @@ android {
         jvmTarget = "17"
     }
     buildFeatures {
+        buildConfig = true
         compose = true
         viewBinding = true
     }
