@@ -274,9 +274,9 @@ class camera : AppCompatActivity() {
     private fun uploadImageToCloudinary(imageFile: File) {
         val cloudinary = Cloudinary(
             ObjectUtils.asMap(
-                "cloud_name", "dkrspzrhj",
-                "api_key", "263152711571172",
-                "api_secret", "hbn_y81gadRKr9LnOjmjhiHVieY"
+                "cloud_name", BuildConfig.CLOUDINARY_CLOUD_NAME,
+                "api_key", BuildConfig.CLOUDINARY_API_KEY,
+                "api_secret", BuildConfig.CLOUDINARY_API_SECRET
             )
         )
 
